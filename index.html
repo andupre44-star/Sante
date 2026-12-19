@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivi santé</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Santé">
+<meta name="theme-color" content="#1d0a24">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div>
+      <p class="kicker" id="kicker">SANTÉ</p>
+      <h1 id="title">Sommeil</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+  </header>
+
+  <section class="hero card">
+    <p class="label" id="hero-label"></p>
+    <div class="hero-value"><span id="hero-value">–</span><span class="hero-unit" id="hero-unit"></span></div>
+    <div class="progress"><div id="progress-fill"></div></div>
+    <div class="hero-row">
+      <span id="hero-left"></span>
+      <span id="hero-right"></span>
+    </div>
+    <p class="hero-note" id="hero-note"></p>
+  </section>
+
+  <section class="stats">
+    <div class="card stat"><p class="label" id="stat1-label"></p><p class="stat-value" id="stat1-value">–</p><p class="stat-note" id="stat1-note"></p></div>
+    <div class="card stat"><p class="label" id="stat2-label"></p><p class="stat-value" id="stat2-value">–</p><p class="stat-note" id="stat2-note"></p></div>
+  </section>
+
+  <h2 id="list-title">Historique</h2>
+  <section class="card chart-card">
+    <div id="chart" class="chart" aria-label="Graphique des derniers jours"></div>
+  </section>
+  <section id="list" class="list"></section>
+</main>
+
+<nav class="tabbar" aria-label="Onglets">
+  <button data-tab="sommeil" class="active">🌙<span>Sommeil</span></button>
+  <button data-tab="salle">🏋️<span>Salle</span></button>
+  <button data-tab="cap">👟<span>CAP</span></button>
+  <button data-tab="marche">🚶<span>Marche</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
