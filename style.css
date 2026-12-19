@@ -63,3 +63,12 @@ h2{font-size:19px;margin:24px 2px 12px}
   background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
   color:#fff;font-weight:700;
 }
+
+.list .item{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.list .item.selected{border-color:var(--accent-2);background:rgba(217,70,239,.14)}
+.detail{margin-top:12px}
+.detail h3{font-size:18px;margin-bottom:10px}
+.detail .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(240,171,252,.15);font-size:15px}
+.detail .row:last-child{border-bottom:0}
+.detail .row span:first-child{color:var(--muted)}
+.detail .close{float:right;border:0;background:rgba(255,255,255,.12);color:var(--text);border-radius:999px;width:30px;height:30px;font-size:16px;cursor:pointer}

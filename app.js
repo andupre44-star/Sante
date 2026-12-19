@@ -21,7 +21,11 @@ const TABS = {
         chart: d.sommeil.nuits.slice(0, 14).reverse().map(x => ({ v: x.score, day: x.jour })),
         list: d.sommeil.nuits.slice(0, 7).map(x => ({
           main: `Nuit du ${x.date}`, sub: `${x.coucher} → ${x.reveil} · ${x.duree}`,
-          value: `${x.score}/100`
+          value: `${x.score}/100`,
+          detail: [["Score", x.score + "/100"], ["Coucher", x.coucher], ["Réveil", x.reveil],
+            ["Temps endormie", x.duree], ["Temps au lit", x.auLit], ["Sommeil profond", x.profond],
+            ["Sommeil paradoxal", x.paradoxal], ["Sommeil léger", x.leger], ["Éveil nocturne", x.eveil],
+            ["Réveils", x.reveils], ["Efficacité", x.efficacite]]
         }))
       };
     }
@@ -40,7 +44,8 @@ const TABS = {
         stat2: ["Durée moyenne", s.dureeMoyenne, "par séance"],
         chart: s.parJour.map(x => ({ v: x.minutes, day: x.jour })),
         list: s.seances.map(x => ({
-          main: x.type, sub: `${x.date} · ${x.duree}`, value: x.calories
+          main: x.type, sub: `${x.date} · ${x.duree}`, value: x.calories,
+          detail: [["Activité", x.type], ["Date", x.date], ["Durée", x.duree], ["Calories", x.calories]]
         }))
       };
     }
@@ -60,7 +65,8 @@ const TABS = {
         chart: c.sorties.slice(0, 10).reverse().map(x => ({ v: x.distance * 10, day: x.jour })),
         list: c.sorties.map(x => ({
           main: `Sortie du ${x.date}`, sub: `${x.duree} · allure ${x.allure}`,
-          value: `${x.distance} km`
+          value: `${x.distance} km`,
+          detail: [["Date", x.date], ["Distance", x.distance + " km"], ["Durée", x.duree], ["Allure moyenne", x.allure]]
         }))
       };
     }
@@ -79,7 +85,10 @@ const TABS = {
         stat2: ["Record récent", m.record.toLocaleString("fr-FR"), "pas en une journée"],
         chart: m.jours.slice(0, 14).reverse().map(x => ({ v: x.pas / 100, day: x.jour })),
         list: m.jours.slice(0, 7).map(x => ({
-          main: x.date, sub: `${x.distance} km`, value: `${x.pas.toLocaleString("fr-FR")} pas`
+          main: x.date, sub: `${x.distance} km`, value: `${x.pas.toLocaleString("fr-FR")} pas`,
+          detail: [["Jour", x.date], ["Pas", x.pas.toLocaleString("fr-FR")], ["Distance", x.distance + " km"],
+            ["Objectif", m.objectifPas.toLocaleString("fr-FR") + " pas"],
+            ["Progression", Math.round(x.pas / m.objectifPas * 100) + " %"]]
         }))
       };
     }
@@ -113,9 +122,24 @@ function show(tab) {
     `<div class="col"><div class="bar" style="height:${Math.max(4, c.v / max * 88)}px"></div><div class="day">${c.day}</div></div>`
   ).join("");
 
-  $("list").innerHTML = v.list.map(i =>
-    `<div class="card item"><div><div class="main">${i.main}</div><div class="sub">${i.sub}</div></div><div class="value">${i.value}</div></div>`
+  $("detail").hidden = true;
+  $("list").innerHTML = v.list.map((i, idx) =>
+    `<button class="card item" data-idx="${idx}"><div><div class="main">${i.main}</div><div class="sub">${i.sub}</div></div><div class="value">${i.value} ›</div></button>`
   ).join("");
+  document.querySelectorAll("#list .item").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const i = v.list[Number(btn.dataset.idx)];
+      document.querySelectorAll("#list .item").forEach(b => b.classList.toggle("selected", b === btn));
+      $("detail").innerHTML =
+        `<button class="close" aria-label="Fermer">×</button><h3>${i.main}</h3>` +
+        i.detail.map(r => `<div class="row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join("");
+      $("detail").hidden = false;
+      $("detail").querySelector(".close").addEventListener("click", () => {
+        $("detail").hidden = true;
+        document.querySelectorAll("#list .item").forEach(b => b.classList.remove("selected"));
+      });
+      $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
 }
 
 document.querySelectorAll(".tabbar button").forEach(b =>
