@@ -145,7 +145,7 @@ function show(tab) {
 document.querySelectorAll(".tabbar button").forEach(b =>
   b.addEventListener("click", () => show(b.dataset.tab)));
 
-fetch("data.json")
+fetch("data.json?v=" + Date.now(), { cache: "no-store" })
   .then(r => r.json())
   .then(d => { DATA = d; show("sommeil"); })
   .catch(() => { $("subtitle").textContent = "Données introuvables (data.json)"; });
